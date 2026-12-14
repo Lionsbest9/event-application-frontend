@@ -1,7 +1,7 @@
 # Event App – Backend API
 
 This is the contract between the frontend (`app.js`) and the backend.
-The backend must implement these 3 endpoints.
+The backend must implement these 4 endpoints.
 
 - **Base URL:** `http://localhost:3000/api`
 - All requests and responses use **JSON**.
@@ -92,10 +92,36 @@ Example: `DELETE /api/events/1`
 
 ---
 
+## 4. Get one event
+
+```
+GET /api/events/:id
+```
+
+Example: `GET /api/events/1`
+
+**Response** `200 OK` – the event
+
+```json
+{
+  "id": "1",
+  "name": "JavaScript Workshop",
+  "description": "Learn the basics of fetch()",
+  "dateTime": "2026-12-24T18:00"
+}
+```
+
+**Errors**
+
+- `404 Not Found` – no event with this id
+
+---
+
 ## Summary
 
 | Method | URL                                | What it does             |
 |--------|------------------------------------|--------------------------|
 | GET    | `/api/events`                      | List all events          |
+| GET    | `/api/events/:id`                  | Get one event            |
 | POST   | `/api/events`                      | Create an event          |
 | DELETE | `/api/events/:id`                  | Delete an event          |
