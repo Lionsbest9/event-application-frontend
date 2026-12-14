@@ -48,12 +48,18 @@ async function deleteEvent(eventId) {
 // =====================================================
 
 const eventList = document.getElementById("event-list");
+const eventCount = document.getElementById("event-count");
 const message = document.getElementById("message");
 
 // Shows a message to the user. type is "success" or "error".
 function showMessage(text, type) {
   message.textContent = text;
   message.className = type;
+}
+
+// Shows how many events there are, like "(3 events)" next to the title.
+function showEventCount(count) {
+  eventCount.textContent = count === 1 ? "(1 event)" : `(${count} events)`;
 }
 
 // Turns "2026-12-24T18:00" into something readable like "24/12/2026, 18:00"
@@ -109,6 +115,7 @@ async function loadEvents() {
   try {
     const events = await getEvents();
 
+    showEventCount(events.length);
     eventList.innerHTML = "";
 
     if (events.length === 0) {
@@ -120,6 +127,7 @@ async function loadEvents() {
       eventList.append(createEventElement(event));
     }
   } catch (error) {
+    eventCount.textContent = ""; // we do not know the count, so show none
     showMessage(error.message, "error");
   }
 }
